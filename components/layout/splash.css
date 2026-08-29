@@ -1,0 +1,239 @@
+/* ═══════════════════════════════════════════════════════════
+   Q360 AI V2 — Splash Screen
+   Premium opening experience
+   
+   Batch: 2
+   Status: Production Ready
+   ═══════════════════════════════════════════════════════════ */
+
+@import url('../design-tokens.css');
+
+/* ══ SPLASH CONTAINER ═══════════════════════════════════ */
+
+.splash-container {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-background);
+  z-index: var(--z-modal);
+  transition: opacity var(--duration-slow) var(--ease-out),
+              visibility var(--duration-slow) var(--ease-out);
+}
+
+.splash-container.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ══ LOGO CONTAINER ════════════════════════════════════ */
+
+.splash-logo-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  animation: splashFadeIn var(--duration-slower) var(--ease-out);
+}
+
+@keyframes splashFadeIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ══ Q360 AI LOGO ══════════════════════════════════════ */
+
+.splash-logo {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(
+    135deg,
+    var(--color-accent-bg) 0%,
+    transparent 100%
+  );
+  border: 1.5px solid var(--color-accent-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.splash-logo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    rgba(0, 212, 255, 0.1) 0%,
+    transparent 70%
+  );
+  animation: logoPulse 3s var(--ease-in-out) infinite;
+}
+
+@keyframes logoPulse {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+.splash-logo-icon {
+  font-size: 40px;
+  color: var(--color-accent);
+  position: relative;
+  z-index: 1;
+}
+
+/* ══ BRANDING TEXT ════════════════════════════════════ */
+
+.splash-branding {
+  text-align: center;
+}
+
+.splash-title {
+  font-family: var(--h1-font);
+  font-size: var(--text-3xl);
+  font-weight: var(--font-extrabold);
+  color: var(--color-text-primary);
+  letter-spacing: var(--tracking-tight);
+  margin-bottom: var(--space-1);
+}
+
+.splash-subtitle {
+  font-family: var(--caption-font);
+  font-size: var(--caption-size);
+  font-weight: var(--font-medium);
+  color: var(--color-text-secondary);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+}
+
+.splash-from {
+  font-size: var(--text-xs);
+  color: var(--color-text-tertiary);
+  margin-top: var(--space-2);
+}
+
+/* ══ PROGRESS INDICATOR ═══════════════════════════════ */
+
+.splash-progress {
+  margin-top: var(--space-8);
+  width: 200px;
+  height: 2px;
+  background-color: var(--color-border);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  position: relative;
+}
+
+.splash-progress-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 0%;
+  background-color: var(--color-accent);
+  border-radius: var(--radius-full);
+  animation: progressAnimation 1.2s var(--ease-in-out) forwards;
+}
+
+@keyframes progressAnimation {
+  0% {
+    width: 0%;
+  }
+  30% {
+    width: 40%;
+  }
+  70% {
+    width: 80%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+/* ══ TRANSITION TO WORKSPACE ══════════════════════════ */
+
+.splash-container.exiting {
+  animation: splashExit var(--duration-normal) var(--ease-in) forwards;
+}
+
+@keyframes splashExit {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+}
+
+/* ══ RESPONSIVE ADJUSTMENTS ═══════════════════════════ */
+
+@media (max-width: 640px) {
+  .splash-logo {
+    width: 64px;
+    height: 64px;
+  }
+  
+  .splash-logo-icon {
+    font-size: 32px;
+  }
+  
+  .splash-title {
+    font-size: var(--text-2xl);
+  }
+  
+  .splash-subtitle {
+    font-size: var(--text-xs);
+  }
+}
+
+/* ══ DARK THEME ADJUSTMENTS ══════════════════════════ */
+
+[data-theme="dark"] .splash-logo {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 212, 255, 0.15) 0%,
+    transparent 100%
+  );
+}
+
+/* ══ REDUCED MOTION ═══════════════════════════════════ */
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-logo-container {
+    animation: none;
+  }
+  
+  .splash-logo::before {
+    animation: none;
+  }
+  
+  .splash-progress-bar {
+    animation: none;
+    width: 100%;
+  }
+  
+  .splash-container.exiting {
+    animation: none;
+    transition: opacity var(--duration-fast) linear;
+  }
+}
+
+/* ══ END OF SPLASH SCREEN ═════════════════════════════ */

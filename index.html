@@ -1,189 +1,293 @@
 <!DOCTYPE html>
-<html lang="sw">
+<html lang="sw" data-theme="light">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Q360 AI — Smart Life, Smarter Business</title>
-<meta name="description" content="Simamia biashara yako, fedha, na miradi kwa nguvu ya AI. Q360 AI — Smart life, smarter business.">
-<link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=DM+Sans:wght@400;500;600&display=swap');
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{height:100%;font-family:'DM Sans',sans-serif;background:#0a0f1e;color:#fff;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-
-/* ── NAV ─────────────────────────── */
-nav{display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:60px;position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,15,30,0.85);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,0.05)}
-.logo{display:flex;align-items:center;gap:9px;cursor:pointer}
-.logo-sq{width:30px;height:30px;background:linear-gradient(135deg,#00d4ff,#FFD700);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#0a0f1e;font-family:'Plus Jakarta Sans',sans-serif}
-.logo-name{font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;color:#fff}
-.logo-name span{color:#00d4ff}
-.nav-right{display:flex;gap:8px;align-items:center}
-.btn-in{padding:8px 20px;border-radius:8px;font-size:13px;font-weight:600;color:rgba(255,255,255,0.7);background:none;border:1px solid rgba(255,255,255,0.12);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s}
-.btn-in:hover{color:#fff;border-color:rgba(255,255,255,0.3)}
-.btn-start{padding:8px 22px;border-radius:8px;font-size:13px;font-weight:700;background:linear-gradient(135deg,#00d4ff,#0099bb);color:#0a0f1e;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s}
-.btn-start:hover{opacity:0.9;transform:translateY(-1px)}
-
-/* ── HERO ────────────────────────── */
-.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 24px 40px;position:relative}
-.hero::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(0,212,255,0.07) 0%,transparent 70%);pointer-events:none}
-.hero-pill{display:inline-flex;align-items:center;gap:7px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);color:#00d4ff;font-size:11px;font-weight:700;padding:5px 14px;border-radius:20px;margin-bottom:24px;letter-spacing:0.5px}
-.hero-pill-dot{width:6px;height:6px;border-radius:50%;background:#00d4ff;animation:blink 2s infinite}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
-h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:60px;font-weight:800;line-height:1.08;letter-spacing:-2px;margin-bottom:18px;max-width:680px}
-h1 .c{color:#00d4ff}
-h1 .g{color:#FFD700}
-.sub{font-size:16px;color:rgba(255,255,255,0.45);max-width:380px;line-height:1.65;margin-bottom:36px}
-.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.btn-hero{padding:15px 32px;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;display:inline-flex;align-items:center;gap:8px;transition:all 0.2s}
-.btn-hero-main{background:linear-gradient(135deg,#00d4ff,#0099bb);color:#0a0f1e;border:none}
-.btn-hero-main:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,212,255,0.3)}
-.btn-hero-ghost{background:none;color:rgba(255,255,255,0.75);border:1px solid rgba(255,255,255,0.15)}
-.btn-hero-ghost:hover{background:rgba(255,255,255,0.05);color:#fff}
-.hero-note{margin-top:14px;font-size:12px;color:rgba(255,255,255,0.2)}
-
-/* ── MINI STATS ──────────────────── */
-.stats{display:flex;gap:32px;justify-content:center;margin-top:56px;flex-wrap:wrap}
-.stat-item{text-align:center}
-.stat-n{font-family:'Plus Jakarta Sans',sans-serif;font-size:26px;font-weight:800;color:#00d4ff}
-.stat-l{font-size:11px;color:rgba(255,255,255,0.3);margin-top:3px}
-
-/* ── FEATURES MINI ───────────────── */
-.features{padding:64px 24px;max-width:900px;margin:0 auto}
-.feat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.feat-box{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:20px;transition:border-color 0.2s}
-.feat-box:hover{border-color:rgba(0,212,255,0.25)}
-.feat-box i{font-size:22px;color:#00d4ff;display:block;margin-bottom:10px}
-.feat-box h3{font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:700;color:#fff;margin-bottom:5px}
-.feat-box p{font-size:12px;color:rgba(255,255,255,0.4);line-height:1.55}
-
-/* ── CTA ─────────────────────────── */
-.cta-bar{max-width:560px;margin:0 auto 80px;text-align:center;padding:0 24px}
-.cta-bar h2{font-family:'Plus Jakarta Sans',sans-serif;font-size:32px;font-weight:800;color:#fff;margin-bottom:10px;letter-spacing:-0.5px}
-.cta-bar p{font-size:14px;color:rgba(255,255,255,0.35);margin-bottom:24px}
-
-/* ── FOOTER ──────────────────────── */
-footer{border-top:1px solid rgba(255,255,255,0.05);padding:20px 40px;display:flex;align-items:center;justify-content:space-between}
-.foot-logo{font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:800;color:rgba(255,255,255,0.4)}
-.foot-logo span{color:#00d4ff}
-.foot-copy{font-size:11px;color:rgba(255,255,255,0.15)}
-
-/* ── LOADER ──────────────────────── */
-.loader{position:fixed;inset:0;background:#0a0f1e;display:flex;align-items:center;justify-content:center;z-index:999;transition:opacity 0.3s}
-.loader.off{opacity:0;pointer-events:none}
-.loader-txt{font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;color:#00d4ff;text-align:center}
-.loader-spin{width:28px;height:28px;border:2.5px solid rgba(0,212,255,0.2);border-top-color:#00d4ff;border-radius:50%;animation:spin 0.7s linear infinite;margin:14px auto 0}
-@keyframes spin{to{transform:rotate(360deg)}}
-
-/* ── MOBILE ──────────────────────── */
-@media(max-width:640px){
-  nav{padding:0 16px}
-  h1{font-size:38px;letter-spacing:-1px}
-  .sub{font-size:14px}
-  .btn-hero{padding:13px 24px;font-size:14px;width:100%;justify-content:center}
-  .hero-btns{flex-direction:column;width:100%;max-width:280px}
-  .stats{gap:20px}
-  .feat-row{grid-template-columns:1fr}
-  footer{flex-direction:column;gap:6px;text-align:center;padding:16px}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q360 AI V2 — Workspace</title>
+  
+  <!-- Design System -->
+  <link rel="stylesheet" href="styles/design-tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  
+  <!-- Components -->
+  <link rel="stylesheet" href="components/ui/components.css">
+  <link rel="stylesheet" href="components/layout/splash.css">
+  <link rel="stylesheet" href="components/layout/app-shell.css">
+  <link rel="stylesheet" href="components/ai/workspace.css">
+  <link rel="stylesheet" href="components/dashboard/cards.css">
+  
+  <!-- Icons - Tabler Icons (monochrome, consistent) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  
+  <style>
+    /* Demo-specific overrides */
+    body { overflow: hidden; }
+  </style>
 </head>
 <body>
-
-<div class="loader" id="loader">
-  <div><div class="loader-txt">Q360 AI</div><div class="loader-spin"></div></div>
-</div>
-
-<nav>
-  <div class="logo">
-    <div class="logo-sq">Q3</div>
-    <div class="logo-name">Q360<span> AI</span></div>
-  </div>
-  <div class="nav-right">
-    <button class="btn-in" onclick="location.href='login.html'">Ingia</button>
-    <button class="btn-start" onclick="location.href='signup.html'">Anza Bure</button>
-  </div>
-</nav>
-
-<section class="hero">
-  <div class="hero-pill"><span class="hero-pill-dot"></span> AI-First Platform · Tanzania</div>
-  <h1>Smart Life.<br><span class="c">Smarter</span> <span class="g">Business.</span></h1>
-  <p class="sub">Biashara, fedha, miradi — yote yanafanya kazi na AI yako ya kibinafsi.</p>
-  <div class="hero-btns">
-    <button class="btn-hero btn-hero-main" onclick="location.href='signup.html'">
-      <i class="ti ti-rocket"></i> Anza Bure
-    </button>
-    <button class="btn-hero btn-hero-ghost" onclick="location.href='login.html'">
-      <i class="ti ti-login"></i> Ingia
-    </button>
-  </div>
-  <p class="hero-note">Siku 7 za bure · Bila kadi ya benki</p>
-
-  <div class="stats">
-    <div class="stat-item"><div class="stat-n">10K+</div><div class="stat-l">Wafanyabiashara</div></div>
-    <div class="stat-item"><div class="stat-n">TZS 5B+</div><div class="stat-l">Mauzo Yaliyosimamiwa</div></div>
-    <div class="stat-item"><div class="stat-n">99.9%</div><div class="stat-l">Uptime</div></div>
-    <div class="stat-item"><div class="stat-n">4.9★</div><div class="stat-l">Rating</div></div>
-  </div>
-</section>
-
-<div class="features">
-  <div class="feat-row">
-    <div class="feat-box">
-      <i class="ti ti-brand-openai"></i>
-      <h3>AI Assistant</h3>
-      <p>Zungumza na AI yako — inajibu kwa data halisi ya biashara yako.</p>
-    </div>
-    <div class="feat-box">
-      <i class="ti ti-building-store"></i>
-      <h3>Biashara</h3>
-      <p>Mauzo, stock, madeni, invoice, na wafanyakazi — mahali pamoja.</p>
-    </div>
-    <div class="feat-box">
-      <i class="ti ti-wallet"></i>
-      <h3>Fedha za Kibinafsi</h3>
-      <p>Mapato, matumizi, akiba, na malengo yako ya kifedha.</p>
-    </div>
-    <div class="feat-box">
-      <i class="ti ti-layout-kanban"></i>
-      <h3>Miradi</h3>
-      <p>Simamia miradi ya biashara na kibinafsi kwa kazi na bajeti.</p>
-    </div>
-    <div class="feat-box">
-      <i class="ti ti-chart-bar"></i>
-      <h3>Ripoti za AI</h3>
-      <p>Charts, PDF, na muhtasari wa biashara yako kwa wakati halisi.</p>
-    </div>
-    <div class="feat-box">
-      <i class="ti ti-file-invoice"></i>
-      <h3>Invoice Smart</h3>
-      <p>Tengeneza na tuma invoice kwa WhatsApp kwa sekunde chache.</p>
+  <!-- Skip Link for Accessibility -->
+  <a href="#main-content" class="skip-link">Ruka kwenda maudhui</a>
+  
+  <!-- ════════════════════════════════════════════════════════
+       SPLASH SCREEN
+       ════════════════════════════════════════════════════════ -->
+  <div class="splash-container" role="status" aria-label="Inapakia Q360 AI">
+    <div class="splash-logo-container">
+      <div class="splash-logo">
+        <i class="ti ti-sparkles splash-logo-icon" aria-hidden="true"></i>
+      </div>
+      <div class="splash-branding">
+        <h1 class="splash-title">Q360 AI</h1>
+        <p class="splash-subtitle">Smart life, smarter business</p>
+        <p class="splash-from">from QNEX360</p>
+      </div>
+      <div class="splash-progress">
+        <div class="splash-progress-bar"></div>
+      </div>
     </div>
   </div>
-</div>
+  
+  <!-- ════════════════════════════════════════════════════════
+       APP SHELL
+       ════════════════════════════════════════════════════════ -->
+  <div class="app-shell">
+    
+    <!-- Desktop Sidebar -->
+    <aside class="app-sidebar" role="navigation" aria-label="Navigation kuu">
+      <!-- Resize Handle -->
+      <div class="sidebar-resize-handle" role="separator" aria-label="Badilisha ukubwa wa sidebar" tabindex="0"></div>
+      
+      <!-- Header -->
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <i class="ti ti-sparkles sidebar-logo-icon" aria-hidden="true"></i>
+          <span class="sidebar-logo-text">Q360 AI</span>
+        </div>
+        <button class="sidebar-collapse-toggle" aria-label="Kunja sidebar">
+          <i class="ti ti-chevron-left" aria-hidden="true"></i>
+        </button>
+      </div>
+      
+      <!-- Navigation -->
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">Msingi</div>
+          <a href="#" class="nav-item active">
+            <i class="ti ti-message-chatbot nav-item-icon" aria-hidden="true"></i>
+            <span class="nav-item-label">Mazungumzo Mapya</span>
+          </a>
+          <a href="#" class="nav-item">
+            <i class="ti ti-history nav-item-icon" aria-hidden="true"></i>
+            <span class="nav-item-label">Historia</span>
+          </a>
+          <a href="dashboard.html" class="nav-item">
+            <i class="ti ti-layout-dashboard nav-item-icon" aria-hidden="true"></i>
+            <span class="nav-item-label">Dashboard</span>
+          </a>
+        </div>
+        
+        <div class="nav-section">
+          <div class="nav-section-title">Biashara</div>
+          <a href="mauzo.html" class="nav-item">
+            <i class="ti ti-shopping-cart nav-item-icon" aria-hidden="true"></i>
+            <span class="nav-item-label">Mauzo</span>
+          </a>
+          <a href="stock.html" class="nav-item">
+            <i class="ti ti-packages nav-item-icon" aria-hidden="true"></i>
+            <span class="nav-item-label">Stoki</span>
+          </a>
+          <a href="projects.html" class="nav-item">
+            <i class="ti ti-project nav-item-icon" aria-hidden="true"></i>
+            <span class="nav-item-label">Miradi</span>
+          </a>
+        </div>
+        
+        <div class="nav-section">
+          <div class="nav-section-title">Fedha</div>
+          <a href="personal.html" class="nav-item">
+            <i class="ti ti-wallet nav-item-icon" aria-hidden="true"></i>
+            <span class="nav-item-label">Fedha Binafsi</span>
+          </a>
+          <a href="madeni.html" class="nav-item">
+            <i class="ti ti-chart-line nav-item-icon" aria-hidden="true"></i>
+            <span class="nav-item-label">Madeni</span>
+          </a>
+        </div>
+      </nav>
+      
+      <!-- Footer -->
+      <div class="sidebar-footer">
+        <a href="mipangilio.html" class="nav-item">
+          <i class="ti ti-settings nav-item-icon" aria-hidden="true"></i>
+          <span class="nav-item-label">Mipangilio</span>
+        </a>
+      </div>
+    </aside>
+    
+    <!-- Mobile Drawer Overlay -->
+    <div class="mobile-drawer-overlay" aria-hidden="true"></div>
+    
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" role="dialog" aria-label="Menyu ya simu" aria-modal="true">
+      <div class="mobile-drawer-header">
+        <div class="sidebar-logo">
+          <i class="ti ti-sparkles sidebar-logo-icon" aria-hidden="true"></i>
+          <span class="sidebar-logo-text">Q360 AI</span>
+        </div>
+        <button class="mobile-drawer-close" aria-label="Funga menyu">
+          <i class="ti ti-x" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="mobile-drawer-content">
+        <!-- Same navigation as desktop sidebar -->
+        <nav class="sidebar-nav">
+          <div class="nav-section">
+            <div class="nav-section-title">Msingi</div>
+            <a href="#" class="nav-item active">
+              <i class="ti ti-message-chatbot nav-item-icon" aria-hidden="true"></i>
+              <span class="nav-item-label">Mazungumzo Mapya</span>
+            </a>
+            <a href="#" class="nav-item">
+              <i class="ti ti-history nav-item-icon" aria-hidden="true"></i>
+              <span class="nav-item-label">Historia</span>
+            </a>
+            <a href="dashboard.html" class="nav-item">
+              <i class="ti ti-layout-dashboard nav-item-icon" aria-hidden="true"></i>
+              <span class="nav-item-label">Dashboard</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+    </div>
+    
+    <!-- Main Content Area -->
+    <main class="app-main" id="main-content">
+      
+      <!-- Top Bar -->
+      <header class="app-topbar" role="banner">
+        <div class="topbar-start">
+          <button class="mobile-menu-toggle md-only-hidden" aria-label="Fungua menyu">
+            <i class="ti ti-menu-2" aria-hidden="true"></i>
+          </button>
+          <h1 class="topbar-title">Q360 AI</h1>
+        </div>
+        <div class="topbar-end">
+          <button class="btn btn-ghost btn-icon" aria-label="Badilisha mandhari" onclick="ThemeManager.toggle()">
+            <i class="ti ti-moon-star" aria-hidden="true"></i>
+          </button>
+          <div class="avatar">U</div>
+        </div>
+      </header>
+      
+      <!-- Content Area -->
+      <div class="app-content">
+        
+        <!-- AI Workspace -->
+        <div class="ai-workspace">
+          
+          <!-- Welcome State (shown when no conversation) -->
+          <div class="ai-welcome">
+            <div class="welcome-icon-container">
+              <i class="ti ti-sparkles welcome-icon" aria-hidden="true"></i>
+            </div>
+            <h2 class="welcome-title">Habari. Nikusaidie na nini leo?</h2>
+            <p class="welcome-subtitle">Uliza chochote kuhusu biashara yako, fedha, au mipango.</p>
+            
+            <div class="suggestions-container">
+              <button class="suggestion-chip" data-suggestion="Je, mauzo yangu yalikuwaje mwezi huu?">
+                <i class="ti ti-chart-bar suggestion-chip-icon" aria-hidden="true"></i>
+                <span>Mauzo ya mwezi</span>
+              </button>
+              <button class="suggestion-chip" data-suggestion="Tengeneza ripoti ya faida">
+                <i class="ti ti-file-text suggestion-chip-icon" aria-hidden="true"></i>
+                <span>Ripoti ya faida</span>
+              </button>
+              <button class="suggestion-chip" data-suggestion="Je, nina bidhaa ngapi zilizobaki?">
+                <i class="ti ti-packages suggestion-chip-icon" aria-hidden="true"></i>
+                <span>Angalia stoki</span>
+              </button>
+              <button class="suggestion-chip" data-suggestion="Nishauri kuhusu mkakati wa biashara">
+                <i class="ti ti-brain suggestion-chip-icon" aria-hidden="true"></i>
+                <span>Shauri la biashara</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Message List (hidden initially, shown during conversation) -->
+          <div class="message-list" role="log" aria-label="Orodha ya ujumbe" hidden>
+            <!-- Messages will be inserted here dynamically -->
+          </div>
+          
+          <!-- Composer -->
+          <div class="composer-container">
+            <div class="composer-wrapper">
+              <!-- Attachment Preview -->
+              <div class="attachment-preview" hidden>
+                <!-- Attachments will appear here -->
+              </div>
+              
+              <div class="composer">
+                <div class="composer-input-wrapper">
+                  <button class="composer-btn btn-ghost" aria-label="Ongeza nyongeza">
+                    <i class="ti ti-plus" aria-hidden="true"></i>
+                  </button>
+                  <textarea 
+                    class="composer-input" 
+                    placeholder="Uliza Q360 AI chochote..."
+                    rows="1"
+                    aria-label="Andika ujumbe wako"
+                  ></textarea>
+                </div>
+                <div class="composer-actions">
+                  <button class="composer-btn btn-ghost" aria-label="Rekodi sauti">
+                    <i class="ti ti-microphone" aria-hidden="true"></i>
+                  </button>
+                  <button class="composer-btn composer-btn-primary" aria-label="Tuma ujumbe">
+                    <i class="ti ti-send" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+        
+      </div>
+    </main>
+  </div>
+  
+  <!-- Controllers -->
+  <script src="lib/theme.js"></script>
+  <script src="lib/splash.js"></script>
+  <script src="lib/sidebar.js"></script>
+  
+  <!-- AI Workspace Controller -->
+  <script type="module" src="components/ai/workspace.js"></script>
 
-<div class="cta-bar">
-  <h2>Anza Leo — Bure</h2>
-  <p>Jiandikishe sasa upate siku 7 za majaribio ya Professional.</p>
-  <button class="btn-hero btn-hero-main" onclick="location.href='signup.html'" style="width:100%;justify-content:center">
-    <i class="ti ti-rocket"></i> Jiandikishe Bure
-  </button>
-</div>
-
-<footer>
-  <div class="foot-logo">Q360<span> AI</span></div>
-  <div class="foot-copy">© 2026 TRAVEX Digital Group · Dar es Salaam</div>
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase.js"></script>
-<script>
-(async () => {
-  const session = await Auth.getSession();
-  const loader = document.getElementById('loader');
-  if (session) { window.location.replace('ai.html'); return; }
-  loader.classList.add('off');
-  setTimeout(() => loader.style.display = 'none', 300);
-})();
-</script>
+  <!-- Demo Script -->
+  <script>
+    // Auto-resize textarea
+    const textarea = document.querySelector('.composer-input');
+    textarea.addEventListener('input', function() {
+      this.style.height = 'auto';
+      this.style.height = Math.min(this.scrollHeight, 200) + 'px';
+    });
+    
+    // Suggestion chip click handler
+    document.querySelectorAll('.suggestion-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const suggestion = chip.dataset.suggestion;
+        if (suggestion) {
+          textarea.value = suggestion;
+          textarea.focus();
+        }
+      });
+    });
+    
+    // Splash complete handler
+    window.addEventListener('splashcomplete', () => {
+      console.log('Splash complete, workspace ready');
+    });
+  </script>
 </body>
 </html>
