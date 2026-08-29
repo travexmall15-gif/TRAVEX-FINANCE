@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="sw" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q360 AI V2 — Workspace</title>
+  
+  <!-- Design System -->
+  <link rel="stylesheet" href="styles/design-tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  
+  <!-- Components -->
+  <link rel="stylesheet" href="components/ui/components.css">
+  <link rel="stylesheet" href="components/layout/splash.css">
+  <link rel="stylesheet" href="components/layout/app-shell.css">
+  <link rel="stylesheet" href="components/ai/workspace.css">
+  <link rel="stylesheet" href="components/dashboard/cards.css">
+  
+  <!-- Icons - Tabler Icons (monochrome, consistent) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  
+  <style>
+    /* Demo-specific overrides */
+    body { overflow: hidden; }
+  </style>
+</head>
+<body>
+  <!-- Skip Link for Accessibility -->
+  <a href="#main-content" class="skip-link">Ruka kwenda maudhui</a>
+  
+  <!-- ════════════════════════════════════════════════════════
+       SPLASH SCREEN
+       ════════════════════════════════════════════════════════ -->
+  <div class="splash-container" role="status" aria-label="Inapakia Q360 AI">
+    <div class="splash-logo-container">
+      <div class="splash-logo">
+        <i class="ti ti-sparkles splash-logo-icon" aria-hidden="true"></i>
+      </div>
+      <div class="splash-branding">
+        <h1 class="splash-title">Q360 AI</h1>
+        <p class="splash-subtitle">Smart life, smarter business</p>
+        <p class="splash-from">from QNEX360</p>
+      </div>
+      <div class="splash-progress">
+        <div class="splash-progress-bar"></div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- ════════════════════════════════════════════════════════
+       APP SHELL
+       ════════════════════════════════════════════════════════ -->
+  <div class="app-shell">
+    
+    <!-- Desktop Sidebar -->
+    <aside class="app-sidebar" role="navigation" aria-label="Navigation kuu">
+      <!-- Resize Handle -->
+      <div class="sidebar-resize-handle" role="separator" aria-label="Badilisha ukubwa wa sidebar" tabindex="0"></div>
+      
+      <!-- Header -->
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <i class="ti ti-sparkles sidebar-logo-icon" aria-hidden="true"></i>
+          <span class="sidebar-logo-text">Q360 AI</span>
+        </div>
+        <button class="sidebar-collapse-toggle" aria-label="Kunja sidebar">
+          <i class="ti ti-chevron-left" aria-hidden="true"></i>
+        </button>
+      </div>
+      
+      <!-- Navigation -->
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">Msingi</div>
+          <a href="#" class="nav-item active">
+            <i class="ti ti-message-chatbot nav-item-icon" aria-hidden="true"></i>
+            <span class="nav-item-label">Mazungumzo Mapya</span>
+          </a>
+          <a href="#" class="nav-item">
+            <i class="ti ti-history nav-item-icon" aria-hidden="true"></i>
+            <span class="nav-item-label">Historia</span>
+          </a>
+          <a href="dashboard.html" class="nav-item">
+            <i class="ti ti-layout-dashboard nav-item-icon" aria-hidden="true"></i>
+            <span class="nav-item-label">Dashboard</span>
+          </a>
+        </div>
+        
+        <div class="nav-section">
+          <div class="nav-section-title">Biashara</div>
+          <a href="mauzo.html" class="nav-item">
+            <i class="ti ti-shopping-cart nav-item-icon" aria-hidden="true"></i>
+            <span class="nav-item-label">Mauzo</span>
+          </a>
+          <a href="stock.html" class="nav-item">
+            <i class="ti ti-packages nav-item-icon" aria-hidden="true"></i>
+            <span class="nav-item-label">Stoki</span>
+          </a>
+          <a href="projects.html" class="nav-item">
+            <i class="ti ti-project nav-item-icon" aria-hidden="true"></i>
+            <span class="nav-item-label">Miradi</span>
+          </a>
+        </div>
+        
+        <div class="nav-section">
+          <div class="nav-section-title">Fedha</div>
+          <a href="personal.html" class="nav-item">
+            <i class="ti ti-wallet nav-item-icon" aria-hidden="true"></i>
+            <span class="nav-item-label">Fedha Binafsi</span>
+          </a>
+          <a href="madeni.html" class="nav-item">
+            <i class="ti ti-chart-line nav-item-icon" aria-hidden="true"></i>
+            <span class="nav-item-label">Madeni</span>
+          </a>
+        </div>
+      </nav>
+      
+      <!-- Footer -->
+      <div class="sidebar-footer">
+        <a href="mipangilio.html" class="nav-item">
+          <i class="ti ti-settings nav-item-icon" aria-hidden="true"></i>
+          <span class="nav-item-label">Mipangilio</span>
+        </a>
+      </div>
+    </aside>
+    
+    <!-- Mobile Drawer Overlay -->
+    <div class="mobile-drawer-overlay" aria-hidden="true"></div>
+    
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" role="dialog" aria-label="Menyu ya simu" aria-modal="true">
+      <div class="mobile-drawer-header">
+        <div class="sidebar-logo">
+          <i class="ti ti-sparkles sidebar-logo-icon" aria-hidden="true"></i>
+          <span class="sidebar-logo-text">Q360 AI</span>
+        </div>
+        <button class="mobile-drawer-close" aria-label="Funga menyu">
+          <i class="ti ti-x" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="mobile-drawer-content">
+        <!-- Same navigation as desktop sidebar -->
+        <nav class="sidebar-nav">
+          <div class="nav-section">
+            <div class="nav-section-title">Msingi</div>
+            <a href="#" class="nav-item active">
+              <i class="ti ti-message-chatbot nav-item-icon" aria-hidden="true"></i>
+              <span class="nav-item-label">Mazungumzo Mapya</span>
+            </a>
+            <a href="#" class="nav-item">
+              <i class="ti ti-history nav-item-icon" aria-hidden="true"></i>
+              <span class="nav-item-label">Historia</span>
+            </a>
+            <a href="dashboard.html" class="nav-item">
+              <i class="ti ti-layout-dashboard nav-item-icon" aria-hidden="true"></i>
+              <span class="nav-item-label">Dashboard</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+    </div>
+    
+    <!-- Main Content Area -->
+    <main class="app-main" id="main-content">
+      
+      <!-- Top Bar -->
+      <header class="app-topbar" role="banner">
+        <div class="topbar-start">
+          <button class="mobile-menu-toggle md-only-hidden" aria-label="Fungua menyu">
+            <i class="ti ti-menu-2" aria-hidden="true"></i>
+          </button>
+          <h1 class="topbar-title">Q360 AI</h1>
+        </div>
+        <div class="topbar-end">
+          <button class="btn btn-ghost btn-icon" aria-label="Badilisha mandhari" onclick="ThemeManager.toggle()">
+            <i class="ti ti-moon-star" aria-hidden="true"></i>
+          </button>
+          <div class="avatar">U</div>
+        </div>
+      </header>
+      
+      <!-- Content Area -->
+      <div class="app-content">
+        
+        <!-- AI Workspace -->
+        <div class="ai-workspace">
+          
+          <!-- Welcome State (shown when no conversation) -->
+          <div class="ai-welcome">
+            <div class="welcome-icon-container">
+              <i class="ti ti-sparkles welcome-icon" aria-hidden="true"></i>
+            </div>
+            <h2 class="welcome-title">Habari. Nikusaidie na nini leo?</h2>
+            <p class="welcome-subtitle">Uliza chochote kuhusu biashara yako, fedha, au mipango.</p>
+            
+            <div class="suggestions-container">
+              <button class="suggestion-chip" data-suggestion="Je, mauzo yangu yalikuwaje mwezi huu?">
+                <i class="ti ti-chart-bar suggestion-chip-icon" aria-hidden="true"></i>
+                <span>Mauzo ya mwezi</span>
+              </button>
+              <button class="suggestion-chip" data-suggestion="Tengeneza ripoti ya faida">
+                <i class="ti ti-file-text suggestion-chip-icon" aria-hidden="true"></i>
+                <span>Ripoti ya faida</span>
+              </button>
+              <button class="suggestion-chip" data-suggestion="Je, nina bidhaa ngapi zilizobaki?">
+                <i class="ti ti-packages suggestion-chip-icon" aria-hidden="true"></i>
+                <span>Angalia stoki</span>
+              </button>
+              <button class="suggestion-chip" data-suggestion="Nishauri kuhusu mkakati wa biashara">
+                <i class="ti ti-brain suggestion-chip-icon" aria-hidden="true"></i>
+                <span>Shauri la biashara</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Message List (hidden initially, shown during conversation) -->
+          <div class="message-list" role="log" aria-label="Orodha ya ujumbe" hidden>
+            <!-- Messages will be inserted here dynamically -->
+          </div>
+          
+          <!-- Composer -->
+          <div class="composer-container">
+            <div class="composer-wrapper">
+              <!-- Attachment Preview -->
+              <div class="attachment-preview" hidden>
+                <!-- Attachments will appear here -->
+              </div>
+              
+              <div class="composer">
+                <div class="composer-input-wrapper">
+                  <button class="composer-btn btn-ghost" aria-label="Ongeza nyongeza">
+                    <i class="ti ti-plus" aria-hidden="true"></i>
+                  </button>
+                  <textarea 
+                    class="composer-input" 
+                    placeholder="Uliza Q360 AI chochote..."
+                    rows="1"
+                    aria-label="Andika ujumbe wako"
+                  ></textarea>
+                </div>
+                <div class="composer-actions">
+                  <button class="composer-btn btn-ghost" aria-label="Rekodi sauti">
+                    <i class="ti ti-microphone" aria-hidden="true"></i>
+                  </button>
+                  <button class="composer-btn composer-btn-primary" aria-label="Tuma ujumbe">
+                    <i class="ti ti-send" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+        
+      </div>
+    </main>
+  </div>
+  
+  <!-- Controllers -->
+  <script src="lib/theme.js"></script>
+  <script src="lib/splash.js"></script>
+  <script src="lib/sidebar.js"></script>
+  
+  <!-- Demo Script -->
+  <script>
+    // Auto-resize textarea
+    const textarea = document.querySelector('.composer-input');
+    textarea.addEventListener('input', function() {
+      this.style.height = 'auto';
+      this.style.height = Math.min(this.scrollHeight, 200) + 'px';
+    });
+    
+    // Suggestion chip click handler
+    document.querySelectorAll('.suggestion-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const suggestion = chip.dataset.suggestion;
+        if (suggestion) {
+          textarea.value = suggestion;
+          textarea.focus();
+        }
+      });
+    });
+    
+    // Splash complete handler
+    window.addEventListener('splashcomplete', () => {
+      console.log('Splash complete, workspace ready');
+    });
+  </script>
+</body>
+</html>

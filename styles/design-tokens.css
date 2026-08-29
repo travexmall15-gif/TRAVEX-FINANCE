@@ -1,0 +1,441 @@
+/* ═══════════════════════════════════════════════════════════
+   Q360 AI V2 — Design Tokens
+   Authoritative source for all visual properties
+   
+   Batch: 2
+   Status: Production Ready
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  /* ════════════════════════════════════════════════════════
+     COLOR PALETTE — Neutral, Premium, Accessible
+     ════════════════════════════════════════════════════════ */
+  
+  /* Brand Colors */
+  --q360-navy: #0a0f1e;
+  --q360-navy-mid: #111827;
+  --q360-cyan: #00d4ff;
+  --q360-cyan-dim: #00a8cc;
+  --q360-gold: #FFD700;
+  --q360-gold-dark: #e6c200;
+  
+  /* Neutrals */
+  --neutral-0: #ffffff;
+  --neutral-50: #f9fafb;
+  --neutral-100: #f3f4f6;
+  --neutral-200: #e5e7eb;
+  --neutral-300: #d1d5db;
+  --neutral-400: #9ca3af;
+  --neutral-500: #6b7280;
+  --neutral-600: #4b5563;
+  --neutral-700: #374151;
+  --neutral-800: #1f2937;
+  --neutral-900: #111827;
+  --neutral-950: #0a0f1e;
+  
+  /* Semantic Colors */
+  --success-primary: #10b981;
+  --success-bg: #d1fae5;
+  --success-text: #065f46;
+  --warning-primary: #f59e0b;
+  --warning-bg: #fef3c7;
+  --warning-text: #92400e;
+  --danger-primary: #ef4444;
+  --danger-bg: #fee2e2;
+  --danger-text: #991b1b;
+  --info-primary: #3b82f6;
+  --info-bg: #dbeafe;
+  --info-text: #1e40af;
+  
+  /* ════════════════════════════════════════════════════════
+     LIGHT THEME — Default
+     ════════════════════════════════════════════════════════ */
+  
+  /* Backgrounds */
+  --color-background: var(--neutral-50);
+  --color-background-subtle: var(--neutral-0);
+  --color-surface: var(--neutral-0);
+  --color-surface-elevated: var(--neutral-0);
+  --color-surface-overlay: rgba(255, 255, 255, 0.8);
+  
+  /* Text */
+  --color-text-primary: var(--neutral-900);
+  --color-text-secondary: var(--neutral-600);
+  --color-text-tertiary: var(--neutral-400);
+  --color-text-inverse: var(--neutral-0);
+  --color-text-link: var(--q360-cyan-dim);
+  
+  /* Borders */
+  --color-border: var(--neutral-200);
+  --color-border-strong: var(--neutral-300);
+  --color-border-subtle: var(--neutral-100);
+  
+  /* Interactive */
+  --color-action-primary: var(--q360-navy);
+  --color-action-primary-text: var(--neutral-0);
+  --color-action-secondary: var(--neutral-100);
+  --color-action-secondary-text: var(--neutral-900);
+  --color-action-hover: var(--neutral-200);
+  --color-action-active: var(--neutral-300);
+  
+  /* Selected State */
+  --color-selected-bg: var(--neutral-0);
+  --color-selected-text: var(--neutral-900);
+  --color-selected-border: var(--q360-navy);
+  
+  /* Accent */
+  --color-accent: var(--q360-cyan);
+  --color-accent-hover: var(--q360-cyan-dim);
+  --color-accent-bg: rgba(0, 212, 255, 0.08);
+  --color-accent-border: rgba(0, 212, 255, 0.25);
+  
+  /* Shadows — Light */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --shadow-xl: 0 12px 40px rgba(0, 0, 0, 0.15);
+  
+  /* ════════════════════════════════════════════════════════
+     DARK THEME — Applied via [data-theme="dark"]
+     ════════════════════════════════════════════════════════ */
+}
+
+[data-theme="dark"] {
+  /* Backgrounds */
+  --color-background: var(--neutral-950);
+  --color-background-subtle: var(--neutral-900);
+  --color-surface: var(--neutral-900);
+  --color-surface-elevated: var(--neutral-800);
+  --color-surface-overlay: rgba(17, 24, 39, 0.8);
+  
+  /* Text */
+  --color-text-primary: var(--neutral-50);
+  --color-text-secondary: var(--neutral-400);
+  --color-text-tertiary: var(--neutral-500);
+  --color-text-inverse: var(--neutral-900);
+  --color-text-link: var(--q360-cyan);
+  
+  /* Borders */
+  --color-border: var(--neutral-800);
+  --color-border-strong: var(--neutral-700);
+  --color-border-subtle: var(--neutral-900);
+  
+  /* Interactive */
+  --color-action-primary: var(--neutral-0);
+  --color-action-primary-text: var(--neutral-900);
+  --color-action-secondary: var(--neutral-800);
+  --color-action-secondary-text: var(--neutral-100);
+  --color-action-hover: var(--neutral-700);
+  --color-action-active: var(--neutral-600);
+  
+  /* Selected State */
+  --color-selected-bg: var(--neutral-800);
+  --color-selected-text: var(--neutral-0);
+  --color-selected-border: var(--q360-cyan);
+  
+  /* Accent */
+  --color-accent-bg: rgba(0, 212, 255, 0.12);
+  --color-accent-border: rgba(0, 212, 255, 0.35);
+  
+  /* Shadows — Dark */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 12px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* ════════════════════════════════════════════════════════
+   TYPOGRAPHY — Inter (Primary), System Fallback
+   ════════════════════════════════════════════════════════ */
+
+:root {
+  /* Font Families */
+  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  
+  /* Font Sizes — Based on 1.25 scale */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.25rem;      /* 20px */
+  --text-2xl: 1.5rem;      /* 24px */
+  --text-3xl: 1.875rem;    /* 30px */
+  --text-4xl: 2.25rem;     /* 36px */
+  --text-5xl: 3rem;        /* 48px */
+  
+  /* Font Weights */
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+  --font-extrabold: 800;
+  
+  /* Line Heights */
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+  --leading-loose: 2;
+  
+  /* Letter Spacing */
+  --tracking-tighter: -0.05em;
+  --tracking-tight: -0.025em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.025em;
+  --tracking-wider: 0.05em;
+  --tracking-widest: 0.1em;
+  
+  /* Typography Styles */
+  --display-font: var(--font-primary);
+  --display-size: var(--text-5xl);
+  --display-weight: var(--font-extrabold);
+  --display-line: var(--leading-tight);
+  --display-tracking: var(--tracking-tight);
+  
+  --h1-font: var(--font-primary);
+  --h1-size: var(--text-4xl);
+  --h1-weight: var(--font-bold);
+  --h1-line: var(--leading-tight);
+  
+  --h2-font: var(--font-primary);
+  --h2-size: var(--text-3xl);
+  --h2-weight: var(--font-bold);
+  --h2-line: var(--leading-tight);
+  
+  --h3-font: var(--font-primary);
+  --h3-size: var(--text-2xl);
+  --h3-weight: var(--font-semibold);
+  --h3-line: var(--leading-snug);
+  
+  --h4-font: var(--font-primary);
+  --h4-size: var(--text-xl);
+  --h4-weight: var(--font-semibold);
+  --h4-line: var(--leading-normal);
+  
+  --body-font: var(--font-primary);
+  --body-size: var(--text-base);
+  --body-weight: var(--font-normal);
+  --body-line: var(--leading-relaxed);
+  
+  --body-small-font: var(--font-primary);
+  --body-small-size: var(--text-sm);
+  --body-small-weight: var(--font-normal);
+  --body-small-line: var(--leading-normal);
+  
+  --caption-font: var(--font-primary);
+  --caption-size: var(--text-xs);
+  --caption-weight: var(--font-medium);
+  --caption-line: var(--leading-normal);
+  --caption-tracking: var(--tracking-wide);
+  
+  --label-font: var(--font-primary);
+  --label-size: var(--text-sm);
+  --label-weight: var(--font-semibold);
+  --label-line: var(--leading-normal);
+  --label-tracking: var(--tracking-wide);
+}
+
+/* ════════════════════════════════════════════════════════
+   SPACING — 4px Base Unit
+   ════════════════════════════════════════════════════════ */
+
+:root {
+  --space-0: 0;
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px */
+  --space-24: 6rem;     /* 96px */
+}
+
+/* ════════════════════════════════════════════════════════
+   BORDER RADIUS
+   ════════════════════════════════════════════════════════ */
+
+:root {
+  --radius-none: 0;
+  --radius-sm: 0.25rem;   /* 4px */
+  --radius-base: 0.5rem;  /* 8px */
+  --radius-md: 0.75rem;   /* 12px */
+  --radius-lg: 1rem;      /* 16px */
+  --radius-xl: 1.5rem;    /* 24px */
+  --radius-2xl: 2rem;     /* 32px */
+  --radius-full: 9999px;
+}
+
+/* ════════════════════════════════════════════════════════
+   BREAKPOINTS — Mobile First
+   ════════════════════════════════════════════════════════ */
+
+/* 
+  sm:  640px  — Large phones
+  md:  768px  — Tablets
+  lg:  1024px — Laptops
+  xl:  1280px — Desktops
+  2xl: 1440px — Large desktops
+*/
+
+:root {
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1440px;
+}
+
+/* ════════════════════════════════════════════════════════
+   SIDEBAR WIDTHS
+   ════════════════════════════════════════════════════════ */
+
+:root {
+  --sidebar-collapsed: 64px;
+  --sidebar-normal: 240px;
+  --sidebar-expanded: 280px;
+  --sidebar-min: 180px;
+  --sidebar-max: 320px;
+}
+
+/* ════════════════════════════════════════════════════════
+   CONTROL HEIGHTS
+   ════════════════════════════════════════════════════════ */
+
+:root {
+  --control-height-sm: 32px;
+  --control-height-base: 40px;
+  --control-height-lg: 48px;
+  --control-height-xl: 56px;
+  
+  --header-height: 60px;
+}
+
+/* ════════════════════════════════════════════════════════
+   Z-INDEX SCALE
+   ════════════════════════════════════════════════════════ */
+
+:root {
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-fixed: 300;
+  --z-modal-backdrop: 400;
+  --z-modal: 500;
+  --z-popover: 600;
+  --z-tooltip: 700;
+  --z-toast: 800;
+}
+
+/* ════════════════════════════════════════════════════════
+   MOTION — Subtle, Fast, Intentional
+   ════════════════════════════════════════════════════════ */
+
+:root {
+  /* Durations */
+  --duration-instant: 0ms;
+  --duration-fast: 100ms;
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+  --duration-slower: 500ms;
+  
+  /* Easing */
+  --ease-linear: linear;
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  
+  /* Transitions */
+  --transition-colors: color var(--duration-fast) var(--ease-in-out),
+                       background-color var(--duration-fast) var(--ease-in-out),
+                       border-color var(--duration-fast) var(--ease-in-out);
+  --transition-opacity: opacity var(--duration-fast) var(--ease-in-out);
+  --transition-transform: transform var(--duration-normal) var(--ease-in-out);
+  --transition-all: all var(--duration-normal) var(--ease-in-out);
+}
+
+/* Respect user preferences */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-instant: 0ms;
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+    --duration-slow: 0ms;
+  }
+  
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ════════════════════════════════════════════════════════
+   SAFE AREAS — Mobile
+   ════════════════════════════════════════════════════════ */
+
+:root {
+  --safe-area-top: env(safe-area-inset-top, 0px);
+  --safe-area-right: env(safe-area-inset-right, 0px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-area-left: env(safe-area-inset-left, 0px);
+}
+
+/* ════════════════════════════════════════════════════════
+   RTL SUPPORT — Logical Properties
+   ════════════════════════════════════════════════════════ */
+
+/* Use logical properties throughout for RTL compatibility */
+/* Examples applied in component styles */
+
+/* ════════════════════════════════════════════════════════
+   ICON SIZES
+   ════════════════════════════════════════════════════════ */
+
+:root {
+  --icon-xs: 12px;
+  --icon-sm: 16px;
+  --icon-base: 20px;
+  --icon-lg: 24px;
+  --icon-xl: 32px;
+  --icon-2xl: 48px;
+}
+
+/* ════════════════════════════════════════════════════════
+   CONTENT MAX WIDTHS — Readability
+   ════════════════════════════════════════════════════════ */
+
+:root {
+  --content-width-narrow: 65ch;   /* Optimal reading */
+  --content-width-base: 80ch;
+  --content-width-wide: 100ch;
+}
+
+/* ════════════════════════════════════════════════════════
+   SCROLLBAR — Subtle, Themed
+   ════════════════════════════════════════════════════════ */
+
+:root {
+  --scrollbar-width: 8px;
+  --scrollbar-track: var(--neutral-100);
+  --scrollbar-thumb: var(--neutral-300);
+  --scrollbar-thumb-hover: var(--neutral-400);
+}
+
+[data-theme="dark"] {
+  --scrollbar-track: var(--neutral-800);
+  --scrollbar-thumb: var(--neutral-600);
+  --scrollbar-thumb-hover: var(--neutral-500);
+}
+
+/* ════════════════════════════════════════════════════════
+   END OF DESIGN TOKENS
+   ════════════════════════════════════════════════════════ */
