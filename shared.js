@@ -95,9 +95,7 @@ function loadSidebar(activePage) {
   `;
 
   const wholesalerExtra = `
-    <a href="wasambazaji.html" class="nav-item ${activePage==='wasambazaji'?'active':''}">
-      <i class="ti ti-truck"></i> Wasambazaji
-    </a>
+    <!-- Wasambazaji page coming soon -->
   `;
 
   const sidebarHTML = `
