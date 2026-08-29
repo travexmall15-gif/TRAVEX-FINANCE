@@ -1,117 +1,58 @@
-```
-# Compiled and build artifacts
-*.pyc
-__pycache__/
-*.o
-*.obj
-*.class
-*.exe
-*.dll
-*.so
-*.a
-*.out
-
+```gitignore
 # Dependencies
 node_modules/
-venv/
-.venv/
-.env
-.env.local
-.env.*
 
-# Build directories
+# Build artifacts
 dist/
 build/
 target/
-.coverage
-coverage/
-htmlcov/
 
-# Editors
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.py.class
+*.py.obj
+*.py.out
+*.py.a
+*.py.so
+*.py.dll
+*.py.exe
+*.py.o
+*.py.obj
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env
+
+# IDE
 .vscode/
 .idea/
 *.swp
 *.swo
 *.tmp
 
-# System files
-.DS_Store
-Thumbs.db
+# Logs
 *.log
 
-# Python specific
-*.pyc
-__pycache__/
-*.pyo
-*.pyd
-.Python
-*.so
-.Python
-*.egg-info/
-.eggs/
-.mypy_cache/
-.pytest_cache/
-.tox/
-.coverage
+# Coverage
+coverage/
 htmlcov/
+.coverage
 
-# Node.js specific
-node_modules/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-node_modules/
-dist/
-build/
+# Environment variables
+.env
+.env.local
+*.env.*
 
-# Java specific
-*.class
-*.jar
-*.war
-*.ear
-*.nar
-target/
-.gradle/
-build/
+# OS
+.DS_Store
+Thumbs.db
 
-# C/C++ specific
-*.o
-*.a
-*.so
-*.dll
-*.dylib
-*.exe
-*.out
-*.obj
-
-# Go specific
-*.exe
-*.exe~
-*.dll
-*.so
-*.dylib
-*.test
-*.prof
-vendor/
-
-# Ruby specific
-*.gem
-*.rbc
-.bundle/
-vendor/bundle/
-.ruby-version
-.rbenv-vars
-.travis.yml
-Gemfile.lock
-
-# Web specific
-*.css.map
-*.js.map
-.sass-cache/
-.npm/
-bower_components/
-
-# Compression
+# Compressed files
 *.zip
 *.gz
 *.tar
@@ -134,10 +75,4 @@ bower_components/
 *.tar.bz2
 *.tar.xz
 *.tar.zst
-
-# Julia specific
-julia-*/
-
-# Zig specific
-zig*/
 ```
